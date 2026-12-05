@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu windows: no frame of their own (the glass is the frame), no minimum width, no dim behind (a dim is one
+         more full-screen layer for the display to blend over the moving background; the glass is dark enough). -->
+    <style name="TvOsMenu" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <!-- TV OS plays its own interface sounds -->
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+</resources>

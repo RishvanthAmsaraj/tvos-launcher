@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Every app tile, banner or icon, is this exact size and shape (dp on a 960dp-wide layout). -->
+    <dimen name="tile_w">154dp</dimen>
+    <dimen name="tile_h">87dp</dimen>
+    <!-- Space each side of a tile in the carousel (pitch = tile_w + 2 x tile_gap). -->
+    <dimen name="tile_gap">10dp</dimen>
+    <!-- Continuous-corner (squircle) radius of every tile. -->
+    <dimen name="tile_corner">24dp</dimen>
+    <!-- The glass dock around the carousel. -->
+    <dimen name="shelf_corner">34dp</dimen>
+    <!-- Carousel height: room for the centre tile at 1.12x with its rim and glow. -->
+    <dimen name="dock_h">122dp</dimen>
+    <dimen name="dock_pad">17.5dp</dimen>
+    <!-- Each frosted end of the dock: a fifth of its 864dp width. -->
+    <dimen name="frost_w">173dp</dimen>
+    <!-- Selection frame view: the carousel's height plus the 8dp of padding above and below it. -->
+    <dimen name="highlight_h">138dp</dimen>
+</resources>

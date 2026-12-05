@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No event types and no window content. Keys are filtered only so the remote's star and settings buttons reach
+     TV OS (Android otherwise gives them to Google TV's own components); every other key passes straight through. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestFilterKeyEvents"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/power_service_desc"
+    android:notificationTimeout="1000" />

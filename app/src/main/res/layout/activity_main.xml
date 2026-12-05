@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <!-- The live background: a video loop on the display's video plane, behind this window (LiveBackground.kt). -->
+    <SurfaceView
+        android:id="@+id/live"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+    <!-- The loop's first frame, shown until the video is playing (and wherever video can't play). -->
+    <ImageView
+        android:id="@+id/liveStill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <!-- The sky: the time of day and the weather over the waves (Sky.kt). Still, so the display composes it for free. -->
+    <dev.tvos.launcher.SkyView
+        android:id="@+id/sky"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Home: 5% overscan-safe margins (48dp of 960dp). -->
+    <FrameLayout
+        android:id="@+id/home"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="48dp"
+        android:paddingTop="27dp"
+        android:paddingEnd="48dp"
+        android:paddingBottom="27dp">
+
+        <!-- The info top left: greeting, date, weather. It grows into the screensaver's centre and back. -->
+        <LinearLayout
+            android:id="@+id/info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <!-- The power-on greeting and the goodbye glide between here and the centre (as a HeroView). -->
+            <TextView
+                android:id="@+id/greeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.18"
+                android:shadowColor="#99000000"
+                android:shadowRadius="10"
+                android:singleLine="true"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13sp" />
+
+            <!-- The date and, under it, the weather: one group, so they fade and move together. -->
+            <LinearLayout
+                android:id="@+id/date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:orientation="vertical">
+
+                <TextClock
+                    android:id="@+id/dateText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif-light"
+                    android:format12Hour="EEEE d MMMM"
+                    android:format24Hour="EEEE d MMMM"
+                    android:shadowColor="#99000000"
+                    android:shadowRadius="10"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="26sp" />
+
+                <LinearLayout
+                    android:id="@+id/weather"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/weatherIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/weatherText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="sans-serif"
+                        android:shadowColor="#99000000"
+                        android:shadowRadius="10"
+                        android:singleLine="true"
+                        android:textColor="#E6FFFFFF"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <!-- The selected app's name, centred over the selection frame. Full width on purpose: a new name then
+                 only redraws, instead of re-laying out the screen (and the turning carousel) on every step. -->
+            <TextView
+                android:id="@+id/appName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.01"
+                android:singleLine="true"
+                android:textColor="#FFFFFFFF"
+                android:textSize="24sp" />
+
+            <!-- The dock: glass underneath, the endless carousel, frost over both ends. The glass and the frost are
+                 separate views so each can sit in a cached hardware layer (set in code) while the apps move. -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <dev.tvos.launcher.GlassFrame
+                    android:id="@+id/shelfGlass"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <!-- clipChildren here (the carousel's parent) keeps the tiles inside the dock: at its ends they vanish
+                     into the frost instead of hanging past the glass. -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="true"
+                    android:clipToPadding="false"
+                    android:padding="8dp">
+
+                    <!-- Fixed in the middle, behind the apps: they glide over it, and the one that stops covers its
+                         inside exactly. Negative margins give it the padding to glow into without making the dock
+                         taller; its middle stays the carousel's middle. -->
+                    <dev.tvos.launcher.HighlightView
+                    android:visibility="gone"
+                        android:id="@+id/highlight"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/highlight_h"
+                        android:layout_marginStart="-8dp"
+                        android:layout_marginTop="-8dp"
+                        android:layout_marginEnd="-8dp"
+                        android:layout_marginBottom="-8dp" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvDock"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dock_h"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:overScrollMode="never"
+                        android:paddingTop="@dimen/dock_pad"
+                        android:paddingBottom="@dimen/dock_pad" />
+                </FrameLayout>
+
+                <!-- Frost over both ends, so the outer apps melt into the glass: two views only as wide as the
+                     frost, rather than one across the whole dock (less to composite on every frame of a turn). -->
+                <dev.tvos.launcher.GlassFrame
+                    android:id="@+id/frostL"
+                    android:layout_width="@dimen/frost_w"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="start"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
+
+                <dev.tvos.launcher.GlassFrame
+                    android:id="@+id/frostR"
+                    android:layout_width="@dimen/frost_w"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Assistant bubble (not on Fire TV) and the clock/profile pill, top right. -->
+    <LinearLayout
+        android:id="@+id/topRight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="27dp"
+        android:layout_marginEnd="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Hidden on Fire TV (no assistant an app can open); Gemini (the Google app's voice assistant) on Google TV. -->
+        <dev.tvos.launcher.GlassFrame
+            android:id="@+id/assistantGlass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:padding="3dp">
+
+            <ImageView
+                android:id="@+id/btnAssistant"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/focus_oval"
+                android:contentDescription="@string/assistant"
+                android:focusable="true"
+                android:padding="5dp"
+                android:src="@drawable/ic_gemini" />
+        </dev.tvos.launcher.GlassFrame>
+
+        <dev.tvos.launcher.GlassFrame
+            android:id="@+id/clockGlass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="3dp">
+
+            <LinearLayout
+                android:id="@+id/btnProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/focus_pill"
+                android:clickable="true"
+                android:contentDescription="@string/tvos_settings"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="5dp"
+                android:paddingBottom="4dp">
+
+                <TextClock
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:format12Hour="h:mm a"
+                    android:format24Hour="HH:mm"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp" />
+
+                <FrameLayout
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:id="@+id/avatarInitial"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/avatar_bg"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="13sp" />
+
+                    <ImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+        </dev.tvos.launcher.GlassFrame>
+    </LinearLayout>
+
+    <!-- The screensaver (Home's own ambient mode; the system screensaver shows the same layout). -->
+    <include
+        android:id="@+id/ambient"
+        layout="@layout/ambient_panel" />
+
+    <!-- Glass menus open here, in Home's own window: no second window to compose, and only the menu redraws. -->
+    <FrameLayout
+        android:id="@+id/menuLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false" />
+
+    <!-- Moving pictures of text for the big transitions (see HeroView). -->
+    <FrameLayout
+        android:id="@+id/heroLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false">
+
+        <dev.tvos.launcher.HeroView
+            android:id="@+id/hero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <dev.tvos.launcher.HeroView
+            android:id="@+id/hero2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <dev.tvos.launcher.HeroView
+            android:id="@+id/hero3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Black for the power-on reveal and the goodbye fade (alpha 0 views cost nothing to draw). -->
+    <View
+        android:id="@+id/blackout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="#FF000000"
+        android:importantForAccessibility="no" />
+
+    <include layout="@layout/onboarding" />
+</FrameLayout>

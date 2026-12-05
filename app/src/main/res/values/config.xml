@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The carousel starts with these, in this order, if installed; everything else follows A to Z, and apps
+         installed later join at the end. Rearranging (hold OK > Move) saves your own order instead. -->
+    <string-array name="primary_packages">
+        <item>com.netflix.ninja</item>
+        <item>com.google.android.youtube.tv</item>
+        <item>com.amazon.firetv.youtube</item>
+        <item>com.android.vending</item>
+        <item>com.amazon.amazonvideo.livingroom</item>
+        <item>com.amazon.firebat</item>
+        <item>org.xbmc.kodi</item>
+    </string-array>
+
+    <!-- Preinstalled (system) apps that are streaming / media apps, so they belong in the carousel.
+         Fire TV: Luna (spiderpork), Prime Video (firebat; avod on older Fire OS), News (hedwig), Amazon Music.
+         Google TV: Netflix, YouTube, YouTube Music, YouTube Kids, Google TV (videos).
+         Everything else preinstalled goes to TV OS settings > System apps. -->
+    <string-array name="media_packages">
+        <item>com.amazon.spiderpork</item>
+        <item>com.amazon.firebat</item>
+        <item>com.amazon.hedwig</item>
+        <item>com.amazon.avod</item>
+        <item>com.amazon.mp3</item>
+        <item>com.amazon.bueller.music</item>
+        <item>com.netflix.ninja</item>
+        <item>com.google.android.youtube.tv</item>
+        <item>com.google.android.youtube.tvmusic</item>
+        <item>com.google.android.youtube.tvkids</item>
+        <item>com.google.android.videos</item>
+    </string-array>
+
+    <!-- Tools rather than something to watch: listed under System apps, not in the carousel. -->
+    <string-array name="utility_packages">
+        <item>io.github.toolicious.homeonfire</item>
+        <item>dev.raj.lucerra</item>
+        <item>com.esaba.downloader</item>
+        <item>com.lonelycatgames.Xplore</item>
+        <item>com.estrongs.android.pop</item>
+        <item>com.google.android.play.games</item>
+    </string-array>
+
+    <!-- Letter shown in the profile circle until a name is set. -->
+    <string name="profile_initial">T</string>
+
+    <!-- Packages kept out of everything. Fill from `adb shell pm list packages` on the box. -->
+    <string-array name="hidden_packages" />
+</resources>

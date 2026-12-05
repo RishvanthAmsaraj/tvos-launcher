@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screensaver, over the same live background as Home: a frosted veil, then the time and Home's top-left info
+     at 1.9x (greeting, date, weather; sizes exactly 1.9x Home's, so each corner line can glide into its centred
+     line here). Shared by Home's own screensaver and the system screensaver (AmbientDream). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <dev.tvos.launcher.FrostVeil
+        android:id="@+id/ambVeil"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/ambCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clipChildren="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextClock
+            android:id="@+id/ambTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-thin"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:shadowColor="#59000000"
+            android:shadowRadius="24"
+            android:textColor="#FFFFFFFF"
+            android:textSize="118sp" />
+
+        <TextView
+            android:id="@+id/ambGreeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.18"
+            android:shadowColor="#73000000"
+            android:shadowRadius="19"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="24.7sp" />
+
+        <TextClock
+            android:id="@+id/ambDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3.8dp"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="EEEE d MMMM"
+            android:format24Hour="EEEE d MMMM"
+            android:shadowColor="#73000000"
+            android:shadowRadius="19"
+            android:textColor="#FFFFFFFF"
+            android:textSize="49.4sp" />
+
+        <LinearLayout
+            android:id="@+id/ambWeather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11.4dp"
+            android:clipChildren="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ambWxIcon"
+                android:layout_width="41.8dp"
+                android:layout_height="41.8dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/ambWxText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15.2dp"
+                android:fontFamily="sans-serif"
+                android:shadowColor="#73000000"
+                android:shadowRadius="19"
+                android:singleLine="true"
+                android:textColor="#E6FFFFFF"
+                android:textSize="28.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

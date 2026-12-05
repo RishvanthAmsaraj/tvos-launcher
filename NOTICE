@@ -1,0 +1,23 @@
+TV OS
+=====
+
+TV OS is a modified fork of Lucerra Launcher.
+
+Upstream: https://github.com/itsrajarshi/lucerra-launcher
+Copyright (C) Rajarshi Ghosh
+License: GNU General Public License v3.0
+
+This fork is distributed under the same license (GPL-3.0). See LICENSE.
+
+Changes in this fork
+--------------------
+
+- Renamed the application to TV OS and changed the application id to
+  `dev.tvos.launcher`, so it installs alongside Lucerra.
+- Added the TV OS settings panel, profiles, greeting/goodbye moments, the
+  screensaver, weather, remote-button handling, and the carousel dock refinements.
+- Removed the upstream branding, marketing site and donation links.
+- Added configuration and setup tools.
+
+The Lucerra name and logo remain the property of the upstream author and are not
+used by this fork.

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV OS</string>
+    <string name="default_profile_name">Guest</string>
+    <string name="settings">Settings</string>
+    <string name="wifi">Wi-Fi &amp; network</string>
+    <string name="assistant">Gemini</string>
+    <string name="tvos_settings">TV OS settings</string>
+    <string name="good_morning">GOOD MORNING</string>
+    <string name="good_afternoon">GOOD AFTERNOON</string>
+    <string name="good_evening">GOOD EVENING</string>
+    <string name="good_night">GOOD NIGHT</string>
+    <string name="goodbye">GOODBYE</string>
+    <string name="effects_full">Effects: full</string>
+    <string name="effects_reduced">Effects: reduced</string>
+    <string name="move_left">Move left</string>
+    <string name="move_right">Move right</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="power_service_desc">Lets TV OS turn the box off after its goodbye, and answer the remote\'s star, settings, YouTube, Free TV and TV buttons (Android sends those to Google TV\'s home screen, which is switched off). It receives no events and cannot read the screen; every other button passes straight through.</string>
+    <string name="power_needs_service">To turn off from TV OS, allow TV OS in Settings › Accessibility</string>
+    <string name="cant_open">Can\'t open that</string>
+    <string name="previous">Previous</string>
+    <string name="play_pause">Play or pause</string>
+    <string name="next">Next</string>
+
+    <!-- TV OS settings panel -->
+    <string name="sec_fire_tv">Fire TV</string>
+    <string name="sec_system">System</string>
+    <string name="quick_menu">Sleep, profiles &amp; mirroring</string>
+    <string name="turn_off">Turn off</string>
+    <string name="start_screensaver">Screensaver</string>
+    <string name="system_apps">System apps (%1$d)</string>
+    <string name="system_apps_title">System apps</string>
+    <string name="sounds_on">Sounds: on</string>
+    <string name="sounds_off">Sounds: off</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="replay_tour">Replay the tour</string>
+
+    <string name="ambient_name">TV OS ambient</string>
+
+    <!-- Weather -->
+    <string name="weather_on">Weather: on</string>
+    <string name="weather_off">Weather: off</string>
+    <string name="weather_place_auto">Weather place: automatic (%1$s)</string>
+    <string name="weather_place_auto_unknown">Weather place: automatic</string>
+    <string name="weather_place">Weather place: %1$s</string>
+    <string name="weather_place_title">Weather place</string>
+    <string name="weather_place_hint">City or ZIP code. Leave empty for automatic.</string>
+    <string name="weather_place_field">e.g. Brooklyn or 11201</string>
+    <string name="weather_found">Weather for %1$s</string>
+    <string name="weather_not_found">Couldn\'t find that place</string>
+    <string name="weather_auto">Weather place: automatic</string>
+    <string name="weather_line">"%1$d°  %2$s  ·  H %3$d°  L %4$d°"</string>
+    <string name="wx_clear">Clear</string>
+    <string name="wx_sunny">Sunny</string>
+    <string name="wx_mostly_clear">Mostly clear</string>
+    <string name="wx_mostly_sunny">Mostly sunny</string>
+    <string name="wx_partly">Partly cloudy</string>
+    <string name="wx_cloudy">Cloudy</string>
+    <string name="wx_fog">Fog</string>
+    <string name="wx_drizzle">Drizzle</string>
+    <string name="wx_freezing">Freezing rain</string>
+    <string name="wx_rain">Rain</string>
+    <string name="wx_heavy_rain">Heavy rain</string>
+    <string name="wx_snow">Snow</string>
+    <string name="wx_heavy_snow">Heavy snow</string>
+    <string name="wx_showers">Showers</string>
+    <string name="wx_snow_showers">Snow showers</string>
+    <string name="wx_storm">Thunderstorms</string>
+
+    <!-- Onboarding -->
+    <string name="ob_back">Back</string>
+    <string name="ob_next">Next</string>
+    <string name="ob_skip">Skip</string>
+    <string name="ob_start">Get started</string>
+    <string name="ob_done">Start using TV OS</string>
+    <string name="ob_name_hint">Your name</string>
+    <string name="ob_welcome_title">Welcome to TV OS</string>
+    <string name="ob_welcome_body">A calm, ad-free home for your TV. Two quick questions, then a short tour.</string>
+    <string name="ob_name_title">What should we call you?</string>
+    <string name="ob_name_body">Used for the greeting when the TV turns on. It stays on this TV and is never sent anywhere.</string>
+    <string name="ob_icon_title">Pick your icon</string>
+    <string name="ob_icon_body">Choose a colour for your profile circle, top right on Home.</string>
+    <string name="ob_allow">Allow in Settings</string>
+    <string name="ob_p1_title">Show what is playing</string>
+    <string name="ob_p1_body">To show the Now Playing pill for Spotify and other players, turn on TV OS under Notification access. It reads only the track title and controls.</string>
+    <string name="ob_p2_title">Use the apps button</string>
+    <string name="ob_p2_body">Not used on this remote.</string>
+    <string name="ob_t1_title">Left and right turn the dial</string>
+    <string name="ob_t1_body">Your apps go round in a circle. The one in the frame is selected: press OK to open it. Up reaches the clock, where TV OS settings and System apps live.</string>
+    <string name="ob_t2_title">Hold OK to arrange</string>
+    <string name="ob_t2_body">Hold OK on an app (or press the remote\'s settings button) to move it left or right, see its info or uninstall it. New apps from Google Play join the circle by themselves.</string>
+    <string name="ob_t3_title">Turning off</string>
+    <string name="ob_t3_body">Press the remote\'s star button or hold Back on Home, and TV OS says goodbye before the TV switches off. TV OS settings has Restart.</string>
+    <string name="ob_done_title">You are all set</string>
+    <string name="ob_done_body">Enjoy the calm.</string>
+    <string name="restart">Restart</string>
+    <string name="allow_shell">To restart, allow TV OS on the next screen (tick Always allow)</string>
+    <string name="restart_in_settings">Choose Restart here</string>
+    <string name="move">Move</string>
+    <string name="moving_hint">Moving %1$s · Left or Right, then OK</string>
+    <string name="remove_from_dock">Remove from dock</string>
+    <string name="restore_dock_apps">Put removed apps back on the dock</string>
+</resources>
